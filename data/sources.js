@@ -3,8 +3,8 @@ const minute = 60000;
 let queue = Promise.resolve();
 let next = 0;
 let blockedUntil = 0;
-async function json(url) {
-  const response = await fetch(url, { signal: AbortSignal.timeout(10000), redirect: 'error' });
+async function json(url, headers) {
+  const response = await fetch(url, { signal: AbortSignal.timeout(10000), redirect: 'error', headers });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   return response.json();
 }
@@ -13,7 +13,9 @@ function sec(url) {
     if (Date.now() < blockedUntil) throw new Error('SEC: مکث موقت به‌دلیل محدودیت دسترسی');
     await new Promise(resolve => setTimeout(resolve, Math.max(0, next - Date.now())));
     next = Date.now() + 150;
-    try { return await json(url); }
+    const email = process.env.SEC_CONTACT_EMAIL?.trim();
+    if (email && !/^[\w.+-]+@[\w.-]+\.[a-z]{2,}$/i.test(email)) throw new Error('ایمیل تماس SEC در تنظیمات معتبر نیست');
+    try { return await json(url, { 'User-Agent': `US Market Hunter${email ? ` ${email}` : ''}` }); }
     catch (error) {
       if (/HTTP (403|429)$/.test(error.message)) blockedUntil = Date.now() + minute;
       throw error;

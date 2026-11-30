@@ -5,8 +5,9 @@ function node(tag, text) {
   return el;
 }
 async function call(type, params = {}) {
-  const result = await chrome.runtime.sendMessage({ type, ...params });
-  if (result.error) throw new Error(result.error);
+  const response = await fetch(`/api/${type}?${new URLSearchParams(params)}`);
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error || 'پاسخ سرور معتبر نیست');
   return result.value;
 }
 const missing = '—';
@@ -74,17 +75,11 @@ $('health').addEventListener('click', async () => {
   catch (error) { $('checks').replaceChildren(node('li', error.message)); }
   finally { $('health').disabled = false; }
 });
-$('contact').addEventListener('submit', async event => {
-  event.preventDefault();
-  try { await call('contact', { email: $('email').value.trim() }); $('saved').textContent = 'تنظیمات ذخیره شد.'; }
-  catch (error) { $('saved').textContent = error.message; }
-});
 const root = document.documentElement;
 root.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
 $('theme').addEventListener('click', () => {
   root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
   localStorage.setItem('theme', root.dataset.theme);
 });
-chrome.storage.local.get('email').then(({ email }) => { if (!$('email').value) $('email').value = email || ''; });
 const initial = new URLSearchParams(location.search).get('q')?.slice(0, 100);
 if (initial?.trim()) { $('term').value = initial; $('search').requestSubmit(); }
