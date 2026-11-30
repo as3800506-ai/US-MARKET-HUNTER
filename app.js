@@ -1,3 +1,4 @@
+import { renderFundamentals } from './views/fundamentals.js';
 const $ = id => document.getElementById(id);
 function node(tag, text) {
   const el = document.createElement(tag);
@@ -50,6 +51,7 @@ function select(row) {
   $('detail').hidden = false;
   $('name').textContent = `${row.ticker} · ${row.name} · ${row.exchange} · CIK ${row.cik}`;
   void panel('fund', 'پروندهٔ بنیادی', 'company', { cik: row.cik }, renderFund, current);
+  void panel('financials', 'تحلیل صورت‌های مالی', 'fundamentals', { cik: row.cik }, renderFundamentals, current);
   void panel('quote', 'قیمت گزارش‌شده', 'quote', { ticker: row.ticker }, renderQuote, current);
 }
 $('search').addEventListener('submit', async event => {

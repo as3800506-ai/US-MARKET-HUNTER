@@ -1,4 +1,4 @@
-# کاوشگر بازار آمریکا · v0.2.0
+# کاوشگر بازار آمریکا · v0.3.0
 
 وب‌اپ فارسی راست‌به‌چپ برای شناخت شرکت‌های آمریکا. فعلاً فقط روی رایانهٔ خودتان اجرا می‌شود؛ نه نصب افزونه لازم است و نه خرید هاست. دریافت قیمت و گزارش تازه به اینترنت نیاز دارد. این ابزار آموزشی است و سفارش ثبت نمی‌کند.
 
@@ -44,7 +44,16 @@ powershell -ExecutionPolicy Bypass -File C:\arena_projects\US-Market-Hunter\tool
 powershell -ExecutionPolicy Bypass -File C:\arena_projects\US-Market-Hunter\tools\record-fixtures.ps1
 ```
 
-پاسخ‌های SEC برای AAPL، MSFT، JPM و XOM در `C:\arena_projects\US-Market-Hunter\.cache\recorded` ذخیره می‌شوند و خودکار به مخزن فرستاده نمی‌شوند. تحلیل صورت‌های مالی، TTM و ارزش‌گذاری هنوز پیاده نشده‌اند.
+پاسخ‌های SEC برای AAPL، MSFT، JPM و XOM در `C:\arena_projects\US-Market-Hunter\.cache\recorded` ذخیره می‌شوند و خودکار به مخزن فرستاده نمی‌شوند. کارت بنیادی از دادهٔ دلاری US GAAP جدول‌های سالانه، فصلی و TTM، چند نسبت و پیوند هر عدد تا گزارش SEC را می‌سازد. IFRS، ارزش‌گذاری و تکنیکال هنوز در دامنهٔ این نسخه نیستند.
+
+پس از ضبط، گزارش تطبیق را اجرا کنید:
+
+```powershell
+Set-Location C:\arena_projects\US-Market-Hunter
+npm run audit:financials
+```
+
+گزارش تاریخ، برچسب، عدد و پیوند گزارش مبنا را چاپ می‌کند تا آن‌ها را با 10-K مقایسه کنید. اجرای اسکریپت به‌خودی‌خود برابر بودن با ارقام گزارش اصلی را تأیید نمی‌کند.
 
 ## آزمون توسعه
 

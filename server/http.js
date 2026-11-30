@@ -5,9 +5,10 @@ import * as sources from '../data/sources.js';
 const assets = new Map([
   ['/', ['app.html', 'text/html']],
   ['/app.js', ['app.js', 'text/javascript']],
+  ['/views/fundamentals.js', ['views/fundamentals.js', 'text/javascript']],
   ['/style.css', ['style.css', 'text/css']]
 ]);
-const apiPaths = new Set(['/api/search', '/api/company', '/api/quote', '/api/health']);
+const apiPaths = new Set(['/api/search', '/api/company', '/api/quote', '/api/health', '/api/fundamentals']);
 function apiRequest(path, params, service) {
   switch (path) {
     case '/api/search': {
@@ -15,9 +16,10 @@ function apiRequest(path, params, service) {
       if (term && term.length <= 100) return () => service.search(term);
       break;
     }
-    case '/api/company': {
+    case '/api/company':
+    case '/api/fundamentals': {
       const cik = params.get('cik');
-      if (cik && /^\d{10}$/.test(cik)) return () => service.company(cik);
+      if (cik && /^\d{10}$/.test(cik)) return () => path === '/api/company' ? service.company(cik) : service.fundamentals(cik);
       break;
     }
     case '/api/quote': {

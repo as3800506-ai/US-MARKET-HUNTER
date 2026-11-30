@@ -1,4 +1,5 @@
 import { cached } from './cache.js';
+import { buildFundamentals } from '../fund/fundamentals.js';
 const minute = 60000;
 let queue = Promise.resolve();
 let next = 0;
@@ -34,6 +35,8 @@ export function parseDirectory(payload) {
   return rows;
 }
 const directoryUrl = 'https://www.sec.gov/files/company_tickers_exchange.json';
+const factsUrl = cik => `https://data.sec.gov/api/xbrl/companyfacts/CIK${cik}.json`;
+export const fundamentals = cik => cached(`facts:${cik}`, 60 * minute, async () => buildFundamentals(await sec(factsUrl(cik)), cik));
 const filingsUrl = cik => `https://data.sec.gov/submissions/CIK${cik}.json`;
 export async function search(term) {
   const rows = await cached('directory', 1440 * minute, async () => parseDirectory(await sec(directoryUrl)));
@@ -70,7 +73,10 @@ export const quote = ticker => cached(`quote:${ticker}`, minute, async () => {
   }
 });
 export async function health() {
-  const checks = [ ['فهرست SEC', async () => parseDirectory(await sec(directoryUrl))], ['گزارش‌های SEC', async () => parseFilings(await sec(filingsUrl('0000320193')), '0000320193')], ...['query1.finance.yahoo.com', 'query2.finance.yahoo.com'].map(host => [host, () => yahoo('AAPL', host)]) ];
+  const checks = [ ['فهرست SEC', async () => parseDirectory(await sec(directoryUrl))], ['گزارش‌های SEC', async () => parseFilings(await sec(filingsUrl('0000320193')), '0000320193')], ['صورت‌های مالی SEC', async () => {
+    const facts = buildFundamentals(await sec(factsUrl('0000320193')), '0000320193');
+    if (!facts.annual.some(row => row.cells.revenue)) throw new Error('درآمد سالانهٔ قابل‌ردیابی پیدا نشد');
+  }], ...['query1.finance.yahoo.com', 'query2.finance.yahoo.com'].map(host => [host, () => yahoo('AAPL', host)]) ];
   return Promise.all(checks.map(async ([name, check]) => {
     try { await check(); return { name, ok: true }; }
     catch (error) { return { name, ok: false, reason: error.message }; }
