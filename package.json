@@ -1,0 +1,28 @@
+{
+  "name": "us-market-hunter",
+  "version": "0.3.0",
+  "description": "",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "test:e2e": "node tools/e2e/run.js",
+    "start": "node --env-file-if-exists=.env server/start.js",
+    "audit:financials": "node tools/audit-financials.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/as3800506-ai/US-MARKET-HUNTER.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/as3800506-ai/US-MARKET-HUNTER/issues"
+  },
+  "homepage": "https://github.com/as3800506-ai/US-MARKET-HUNTER#readme",
+  "type": "module",
+  "devDependencies": {
+    "@sparticuz/chromium": "^158.0.0",
+    "playwright-core": "^1.65.1"
+  },
+  "private": true
+}

@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>کاوشگر بازار آمریکا</title><link rel="stylesheet" href="style.css">
+<header><div><small>US MARKET HUNTER · v0.3.0</small><h1>کاوشگر بازار آمریکا</h1><p>شناخت شرکت‌ها از گزارش‌های رسمی، پیش از نگاه به قیمت.</p></div><button id="theme" type="button">تغییر پوسته</button></header>
+<main>
+<section><h2>جست‌وجوی شرکت</h2><form id="search"><label for="term">نماد یا نام انگلیسی شرکت</label><div class="row"><input id="term" dir="auto" maxlength="100" required placeholder="AAPL"><button>جست‌وجو</button></div></form><div id="results" class="results" aria-live="polite"></div></section>
+<section id="detail" hidden><h2 id="name"></h2><div class="grid"><article id="fund" aria-live="polite"></article><article id="quote" aria-live="polite"></article></div><article id="financials" aria-live="polite"></article></section>
+<section><h2>وضعیت اتصال</h2><p>این داشبورد روی همین رایانه اجرا می‌شود. دریافت داده به اینترنت نیاز دارد.</p><button id="health" type="button">خودآزمایی منابع</button><ul id="checks" aria-live="polite"></ul></section>
+</main><footer>صرفاً برای آموزش و تحلیل؛ توصیهٔ خرید یا فروش نیست. هیچ سفارشی ثبت نمی‌شود.</footer><script type="module" src="app.js"></script></html>
