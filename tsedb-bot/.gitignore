@@ -1,0 +1,9 @@
+node_modules/
+state.json
+state.json.tmp
+run.log
+miss.txt
+_report.json
+.downloads/
+out/
+*.crdownload
